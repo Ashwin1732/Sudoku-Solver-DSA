@@ -12,7 +12,9 @@ The Sudoku Solver project is an advanced Python application designed to efficien
 
 3. **Backtracking Algorithm:**
    - The Sudoku solver uses recursive backtracking to systematically
-     search for valid values while respecting Sudoku constraints.
+     explore possible values while respecting Sudoku constraints.
+     When a selected value leads to an invalid state, the algorithm
+     backtracks and tries another possibility.
 
 4. **Python Implementation:**
    - Developed entirely in Python, the project leverages the language's readability and versatility to create a robust Sudoku-solving solution.
