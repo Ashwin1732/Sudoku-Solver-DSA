@@ -152,8 +152,16 @@ def is_valid_board(board):
     - No duplicate numbers in a subgrid
     Empty cells (0) are allowed.
     """
+    if not board:
+        return False
+        
     size = len(board)
+    # Validate board dimensions
+    if any(len(row) != size for row in board):
+        return False
+        
     subgrid_size = int(size ** 0.5)
+
 
     # Check rows and columns
     for i in range(size):
