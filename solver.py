@@ -144,6 +144,50 @@ def solution_checker(board):
 
     return True
 
+def is_valid_board(board):
+    """
+    Validates whether the current Sudoku board satisfies the Sudoku constraints:
+    - No duplicate numbers in a row
+    - No duplicate numbers in a column
+    - No duplicate numbers in a subgrid
+    Empty cells (0) are allowed.
+    """
+    size = len(board)
+    subgrid_size = int(size ** 0.5)
+
+    # Check rows and columns
+    for i in range(size):
+        row_seen = set()
+        col_seen = set()
+        for j in range(size):
+            # Check row
+            row_val = board[i][j]
+            if row_val != 0:
+                if row_val in row_seen:
+                    return False
+                row_seen.add(row_val)
+            
+            # Check col
+            col_val = board[j][i]
+            if col_val != 0:
+                if col_val in col_seen:
+                    return False
+                col_seen.add(col_val)
+
+    # Check subgrids
+    for i in range(0, size, subgrid_size):
+        for j in range(0, size, subgrid_size):
+            subgrid_seen = set()
+            for r in range(subgrid_size):
+                for c in range(subgrid_size):
+                    val = board[i + r][j + c]
+                    if val != 0:
+                        if val in subgrid_seen:
+                            return False
+                        subgrid_seen.add(val)
+
+    return True
+
 
 # Function to print the Sudoku grid
 def print_sudoku(board):
